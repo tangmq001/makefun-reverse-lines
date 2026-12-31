@@ -12,9 +12,9 @@ if (argPath) {
 } else {
   const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
   const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-  const inputName = readdirSync(inputDir).find((name) =>
-    name.endsWith(".in"),
-  );
+  const inputName = readdirSync(inputDir)
+    .filter((name) => name.endsWith(".in"))
+    .sort()[0];
   data = readFileSync(join(inputDir, inputName));
   outputPath = join(outputDir, inputName.replace(/\.in$/, ".out"));
 }
